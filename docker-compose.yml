@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  browserless:
+    image: ghcr.io/browserless/chromium:latest
+    container_name: browserless
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - TOKEN=${BROWSERLESS_TOKEN:-your-secret-token-here}  # Browserless 访问令牌
+      - PORT=3000  # 服务端口
+      - CONCURRENT=10  # 最大并发浏览器数
+      - TIMEOUT=300000  # 超时时间（毫秒）
+      - MAX_QUEUE_LENGTH=50  # 最大队列长度
+      - ENABLE_STEALTH=true  # 启用隐身模式
+      - ENABLE_CORS=true  # 启用 CORS
+      - ENABLE_API_GET=true  # 启用 GET API
+      - ENABLE_API_POST=true  # 启用 POST API
+      - PREBOOT_CHROME=true  # 预启动 Chrome
+      - KEEP_ALIVE=true  # 保持连接
+      - CHROME_REFRESH_TIME=3600000  # Chrome 刷新时间
+      - ENABLE_DEBUGGER=false  # 禁用调试器
+      - WORKSPACE_DELETE_EXPIRED=true  # 自动删除过期工作区
+      - DEBUG=browserless:*  # 调试日志
+    volumes:
+      - ./profiles:/profiles:ro  # 指纹配置文件（只读）
+      - ./logs:/logs  # 日志目录
+      - browserless_cache:/cache  # 缓存目录
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 4G
+        reservations:
+          cpus: '2'
+          memory: 2G
+
+volumes:
+  browserless_cache:
+    driver: local
+
+networks:
+  default:
+    name: browserless-network
