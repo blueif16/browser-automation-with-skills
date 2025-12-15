@@ -7,7 +7,7 @@ import { CONFIG } from './config.js';
 import { loadProfiles } from './profile-manager.js';
 import { startBrowserProfile, closeBrowserProfile, getActiveSession, activeSessions } from './browser-controller.js';
 
-const server = new Server({ # 创建 MCP Server 实例
+const server = new Server({
   name: 'browserless-automation',
   version: '1.0.0'
 }, {
@@ -16,7 +16,7 @@ const server = new Server({ # 创建 MCP Server 实例
   }
 });
 
-server.setRequestHandler(ListToolsRequestSchema, async () => ({ # 定义可用的工具列表
+server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: [
     {
       name: 'list_profiles',
@@ -81,7 +81,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({ # 定义可用�
   ]
 }));
 
-server.setRequestHandler(CallToolRequestSchema, async (request) => { # 处理工具调用
+server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args } = request.params;
 
   try {
@@ -149,7 +149,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => { # 处理工
   }
 });
 
-async function main() { # 启动 MCP Server
+async function main() {
   console.error('Starting Browserless MCP Server...');
   console.error(`Browserless URL: ${CONFIG.browserlessUrl}`);
   console.error(`Profiles path: ${CONFIG.profilesPath}`);

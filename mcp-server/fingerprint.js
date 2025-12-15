@@ -1,4 +1,4 @@
-export function generateFingerprintScript(fingerprint) { # 生成浏览器指纹注入脚本
+export function generateFingerprintScript(fingerprint) {
   return `
     // 覆盖 Navigator 属性
     Object.defineProperty(navigator, 'webdriver', {

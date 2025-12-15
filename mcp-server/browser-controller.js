@@ -2,9 +2,9 @@ import { chromium } from 'playwright';
 import { getProfile, buildCdpUrl } from './profile-manager.js';
 import { generateFingerprintScript } from './fingerprint.js';
 
-export const activeSessions = new Map(); # 存储活跃的浏览器会话
+export const activeSessions = new Map();
 
-export async function startBrowserProfile(profileId) { # 启动指定 profile 的浏览器
+export async function startBrowserProfile(profileId) {
   if (activeSessions.has(profileId)) {
     throw new Error(`Profile ${profileId} is already active`);
   }
@@ -16,11 +16,11 @@ export async function startBrowserProfile(profileId) { # 启动指定 profile �
   const browser = await chromium.connectOverCDP(cdpUrl);
 
   const context = browser.contexts()[0];
-  await context.addInitScript({ # 注入指纹脚本
+  await context.addInitScript({
     content: generateFingerprintScript(profile.fingerprint)
   });
 
-  activeSessions.set(profileId, { # 保存会话信息
+  activeSessions.set(profileId, {
     profileId,
     profile,
     browser,
@@ -40,7 +40,7 @@ export async function startBrowserProfile(profileId) { # 启动指定 profile �
   };
 }
 
-export async function closeBrowserProfile(profileId) { # 关闭浏览器会话
+export async function closeBrowserProfile(profileId) {
   const session = activeSessions.get(profileId);
 
   if (!session) {
@@ -57,7 +57,7 @@ export async function closeBrowserProfile(profileId) { # 关闭浏览器会话
   };
 }
 
-export function getActiveSession(profileId) { # 获取活跃会话信息
+export function getActiveSession(profileId) {
   const session = activeSessions.get(profileId);
 
   if (!session) {

@@ -1,0 +1,7 @@
+{
+  "name": "reddit-automation",
+  "version": "1.0.0",
+  "description": "Reddit participation and posting automation",
+  "agents": ["agents/*.md"],
+  "skills": ["skills/*/SKILL.md"]
+}

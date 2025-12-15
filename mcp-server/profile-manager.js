@@ -1,7 +1,7 @@
 import fs from 'fs/promises';
 import { CONFIG } from './config.js';
 
-export async function loadProfiles() { # 加载所有活跃的 profiles
+export async function loadProfiles() {
   try {
     const data = await fs.readFile(CONFIG.profilesPath, 'utf-8');
     const config = JSON.parse(data);
@@ -12,7 +12,7 @@ export async function loadProfiles() { # 加载所有活跃的 profiles
   }
 }
 
-export async function getProfile(profileId) { # 根据 ID 获取单个 profile
+export async function getProfile(profileId) {
   const profiles = await loadProfiles();
   const profile = profiles.find(p => p.id === profileId);
   if (!profile) {
@@ -21,12 +21,12 @@ export async function getProfile(profileId) { # 根据 ID 获取单个 profile
   return profile;
 }
 
-export function buildCdpUrl(profile) { # 构建 Browserless CDP WebSocket URL
+export function buildCdpUrl(profile) {
   const url = new URL(CONFIG.browserlessUrl);
   url.searchParams.set('token', CONFIG.browserlessToken);
 
-  const launchConfig = { # Chrome 启动配置
-    stealth: true, # 启用隐身模式
+  const launchConfig = {
+    stealth: true,
     args: [
       `--user-agent=${profile.fingerprint.userAgent}`,
       `--window-size=${profile.fingerprint.viewport.width},${profile.fingerprint.viewport.height}`,
@@ -40,13 +40,13 @@ export function buildCdpUrl(profile) { # 构建 Browserless CDP WebSocket URL
     ]
   };
 
-  if (profile.proxy && profile.proxy.enabled) { # 添加代理配置
+  if (profile.proxy && profile.proxy.enabled) {
     launchConfig.args.push(`--proxy-server=${profile.proxy.server}`);
   }
 
-  launchConfig.env = { TZ: profile.fingerprint.timezone }; # 设置时区
+  launchConfig.env = { TZ: profile.fingerprint.timezone };
 
   url.searchParams.set('launch', JSON.stringify(launchConfig));
 
-  return url.toString().replace('http://', 'ws://').replace('https://', 'wss://'); # 转换为 WebSocket URL
+  return url.toString().replace('http://', 'ws://').replace('https://', 'wss://');
 }

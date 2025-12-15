@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker --version)",
+      "Bash(docker ps --format \"table {{.Names}}\\t{{.Status}}\")",
+      "Bash(docker-compose --version)",
+      "Bash(docker compose version)",
+      "Bash(docker compose config --quiet)",
+      "Bash(test -f mcp-server/package.json)",
+      "Bash(test -d mcp-server/node_modules)",
+      "Bash(node --version)",
+      "Bash(test -f profiles/profiles.json)",
+      "Bash(node test-mcp-client.js)",
+      "Bash(node reddit-automation.js)",
+      "mcp__chrome-devtools__list_pages"
+    ]
+  }
+}
